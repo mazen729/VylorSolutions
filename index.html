@@ -798,8 +798,7 @@ $("#supForm").addEventListener("submit",e=>{e.preventDefault();
   const n=$("#s-name").value.trim(),p=$("#s-phone").value.trim(),m=$("#s-msg").value.trim();
   const ok=[req("#sf-name",n.length>=2),req("#sf-phone",validPhone(p)),req("#sf-msg",m.length>=3)].every(Boolean);
   if(!ok)return;
-fetch("/api/contact",{...}).catch(()=>{});
-  const a=$("#supSend");a.href=wa(`📩 رسالة خدمة العملاء – Vylor Solution\nالنوع: ${$("#s-type").value}\nالاسم: ${n}\nالجوال: ${p}\n\n${m}`);
+fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:n,phone:p,type:$("#s-type").value,message:m})}).catch(()=>{});  const a=$("#supSend");a.href=wa(`📩 رسالة خدمة العملاء – Vylor Solution\nالنوع: ${$("#s-type").value}\nالاسم: ${n}\nالجوال: ${p}\n\n${m}`);
   a.hidden=false;a.focus();toast("الرسالة جاهزة – اضغط أرسل على واتساب");
 });
 
