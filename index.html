@@ -990,7 +990,10 @@ function renderAdmin(){const B=$("#adminBody");
   <div class="field" style="margin:14px 0"><input id="aSearch" placeholder="ابحث برقم الطلب أو الاسم أو الجوال أو الإيميل" value="${esc(aQ)}" aria-label="بحث"></div>
   <div id="aList"></div>
   <h2 style="font-size:24px;margin:34px 0 14px">العملاء (${Object.keys(U).length})</h2>
-  ${Object.entries(U).map(([em,u])=>`<div class="cust-row"><div><b>${esc(u.name)}</b><br><small class="muted" dir="ltr">${esc(em)} · ${esc(u.phone)}</small></div><span class="chip">${(getOrders()[em]||[]).length} طلب</span>${SBON?"":`<button class="btn btn-line" data-delu="${esc(em)}" type="button">حذف</button>`}</div>`).join("")||'<p class="muted">لسه مفيش عملاء.</p>'}`;
+  ${Object.entries(U).map(([em,u])=>{const L=getOrders()[em]||[],sum=L.filter(o=>o.status!=="ملغي").reduce((a,o)=>a+o.total,0);
+    return `<details class="cust-row" style="display:block"><summary style="display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;cursor:pointer"><span><b>${esc(u.name)}</b>${u.role==="admin"?' <span class="chip">أدمن</span>':""}<br><small class="muted" dir="ltr">${esc(em)} · ${esc(u.phone)}</small></span><span class="chip">${L.length} طلب · ${sar(sum)}</span></summary>
+    <div style="margin-top:12px;display:grid;gap:8px">${L.length?L.map(o=>`<div class="ord" style="margin:0"><div class="row"><b class="mono" dir="ltr">#${esc(o.no)}</b><span class="chip">${esc(o.status||"جديد")}</span></div><small class="muted">${new Date(o.date).toLocaleDateString("ar-SA-u-nu-latn")} · ${(PAY[o.pay]||{name:o.pay}).name}</small><ul>${o.items.map(i=>`<li><span>${esc(i.n)}</span><span class="num">${sar(i.p)}</span></li>`).join("")}</ul><div class="sum total"><span>الإجمالي</span><span class="num">${sar(o.total)}</span></div></div>`).join(""):'<small class="muted">لسه مفيش طلبات.</small>'}</div>
+    ${SBON?"":`<button class="btn btn-line" data-delu="${esc(em)}" type="button" style="margin-top:10px">حذف العميل</button>`}</details>`}).join("")||'<p class="muted">لسه مفيش عملاء.</p>'}`;
   adminList()}
 function adminList(){
   const L=allOrders().filter(o=>(aFilter==="الكل"||(o.status||"جديد")===aFilter)&&(!aQ||(o.no+o.u.name+o.u.phone+o.em).toLowerCase().includes(aQ)));
