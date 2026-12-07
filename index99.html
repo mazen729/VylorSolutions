@@ -1,0 +1,1037 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>
+<title>Vylor Solution</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Vylor Solution – تصميم وبرمجة مواقع ومتاجر إلكترونية منذ 12 سنة">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Layout: dark "studio at night" — browser-frame motifs, blueprint grid, one cobalt accent with an amber signal */
+:root{
+  --bg:#0A0E17; --bg-2:#111726; --surface:#151C2E; --line:#232C44; --line-2:#2E3958;
+  --fg:#EEF1F8; --fg-2:#A3ACC4; --fg-3:#6E7894;
+  --accent:#4F7CFF; --accent-2:#7FA0FF; --accent-ink:#fff; --signal:#FFB547; --ok:#3CCB8B; --bad:#FF6B6B;
+  --grid:rgba(127,160,255,.07);
+  --display:"Readex Pro","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --body:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --r:16px; color-scheme:dark;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  --bg:#F4F6FB; --bg-2:#EAEEF7; --surface:#FFFFFF; --line:#DCE2EF; --line-2:#C9D2E6;
+  --fg:#0D1324; --fg-2:#4A5470; --fg-3:#7A839C; --accent:#2F5BEA; --accent-2:#2F5BEA; --signal:#B86E00; --ok:#138A57; --bad:#C93838;
+  --grid:rgba(47,91,234,.07); color-scheme:light }}
+:root[data-theme="light"]{
+  --bg:#F4F6FB; --bg-2:#EAEEF7; --surface:#FFFFFF; --line:#DCE2EF; --line-2:#C9D2E6;
+  --fg:#0D1324; --fg-2:#4A5470; --fg-3:#7A839C; --accent:#2F5BEA; --accent-2:#2F5BEA; --signal:#B86E00; --ok:#138A57; --bad:#C93838;
+  --grid:rgba(47,91,234,.07); color-scheme:light }
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.7;margin:0;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.2;margin:0;text-wrap:balance;font-weight:700}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--mono);letter-spacing:.02em}
+.eyebrow{font-family:var(--mono);font-size:13px;color:var(--accent-2);letter-spacing:.08em;display:inline-flex;gap:8px;align-items:center}
+.eyebrow::before{content:"";width:18px;height:1.5px;background:currentColor}
+.muted{color:var(--fg-2)}
+.num{font-variant-numeric:tabular-nums}
+
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;height:66px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{font-family:var(--display);font-size:20px;letter-spacing:.01em;direction:ltr}
+.brand b span{color:var(--fg-3);font-weight:500}
+.mark{width:34px;height:34px;border-radius:10px;background:var(--accent);display:grid;place-items:center;color:#fff}
+.links{display:flex;gap:2px;margin-inline-start:12px}
+.links a{text-decoration:none;color:var(--fg-2);padding:8px 12px;border-radius:10px;font-weight:500;font-size:15px}
+.links a:hover{color:var(--fg);background:var(--surface)}
+.links a[aria-current="page"]{color:var(--fg);background:var(--surface)}
+.nav-end{margin-inline-start:auto;display:flex;gap:8px;align-items:center}
+.icon-btn{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--line);position:relative}
+.icon-btn:hover{border-color:var(--line-2)}
+.badge{position:absolute;top:-6px;inset-inline-end:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--signal);color:#1a1200;font-size:12px;font-weight:700;display:grid;place-items:center}
+.badge[data-n="0"]{display:none}
+.burger{display:none}
+@media(max-width:900px){.links{display:none}.burger{display:grid}}
+.mnav{display:none;border-top:1px solid var(--line);padding-block:8px}
+.mnav.open{display:grid}
+.mnav a{padding:12px 4px;text-decoration:none;font-weight:600;border-bottom:1px solid var(--line)}
+.mnav a:last-child{border:0}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;transition:transform .15s,background .2s,border-color .2s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{filter:brightness(1.1)}
+.btn-line{border:1px solid var(--line-2);color:var(--fg)}
+.btn-line:hover{border-color:var(--fg-3)}
+.btn-block{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* views */
+.view{display:none}
+.view.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:.4;transform:translateY(6px)}}
+section{padding-block:72px}
+.sec-head{display:grid;gap:10px;margin-bottom:34px;max-width:640px}
+.sec-head h2{font-size:clamp(28px,4.4vw,42px)}
+.page-hero{padding-block:56px 28px;border-bottom:1px solid var(--line);background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/32px 32px}
+.page-hero h1{font-size:clamp(34px,6vw,58px);margin-top:10px}
+.page-hero p{max-width:60ch;margin-top:12px;color:var(--fg-2);font-size:18px}
+
+/* home hero */
+.hero{background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/32px 32px;border-bottom:1px solid var(--line);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center;padding-block:64px 72px}
+.hero h1{font-size:clamp(38px,6.4vw,70px);letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--accent-2)}
+.hero .lead{font-size:19px;color:var(--fg-2);margin:18px 0 28px;max-width:46ch}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+.since{display:flex;gap:28px;margin-top:36px;flex-wrap:wrap}
+.since div{display:grid}
+.since b{font-family:var(--display);font-size:34px;line-height:1}
+.since span{color:var(--fg-3);font-size:14px;margin-top:6px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:36px}}
+
+/* browser mock */
+.browser{border:1px solid var(--line-2);border-radius:18px;background:var(--surface);box-shadow:0 40px 80px -30px rgba(0,0,0,.55);overflow:hidden;min-width:0}
+.bbar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);direction:ltr}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:99px;background:var(--line-2)}
+.url{flex:1;background:var(--bg-2);border-radius:8px;padding:5px 12px;font-family:var(--mono);font-size:12.5px;color:var(--fg-2);white-space:nowrap;overflow:hidden}
+.url b{color:var(--fg);font-weight:500}
+.caret{display:inline-block;width:1px;height:13px;background:var(--accent-2);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.bpage{padding:18px;display:grid;gap:12px}
+.blk{border-radius:10px;background:var(--bg-2)}
+.b-nav{display:flex;justify-content:space-between;align-items:center}
+.b-nav .logo{width:70px;height:14px;border-radius:5px;background:var(--fg-3)}
+.b-nav .ln{display:flex;gap:8px}.b-nav .ln i{width:34px;height:8px;border-radius:4px;background:var(--line-2)}
+.b-hero{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;align-items:center;padding:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 30%,var(--bg-2)),var(--bg-2))}
+.b-hero .t1{height:16px;width:90%;border-radius:5px;background:var(--fg)}
+.b-hero .t2{height:16px;width:60%;border-radius:5px;background:var(--fg);margin-top:8px}
+.b-hero .t3{height:8px;width:80%;border-radius:4px;background:var(--fg-3);margin-top:12px}
+.b-hero .cta{height:22px;width:76px;border-radius:7px;background:var(--signal);margin-top:14px}
+.b-hero .img{aspect-ratio:1;border-radius:12px;background:radial-gradient(circle at 30% 30%,var(--accent-2),var(--accent) 60%,transparent 61%),var(--bg)}
+.b-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.b-cards div{height:62px;border-radius:10px;background:var(--bg-2);position:relative;overflow:hidden}
+.b-cards div::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--fg) 8%,transparent),transparent);transform:translateX(-100%);animation:shimmer 2.6s infinite}
+.b-cards div:nth-child(2)::after{animation-delay:.3s}.b-cards div:nth-child(3)::after{animation-delay:.6s}
+@keyframes shimmer{to{transform:translateX(100%)}}
+.lh{display:flex;gap:14px;padding:12px 18px;border-top:1px solid var(--line);direction:ltr;justify-content:flex-start;flex-wrap:wrap}
+.ring{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--fg-2)}
+.ring svg{width:30px;height:30px}
+.ring circle{fill:none;stroke-width:3}
+.ring .bg{stroke:var(--line-2)}.ring .fg{stroke:var(--ok);stroke-linecap:round}
+.ring text{fill:var(--ok);font-size:11px;font-family:var(--mono);font-weight:500}
+
+/* features */
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.feat div{background:var(--bg);padding:24px;display:grid;gap:8px;align-content:start}
+.feat svg{color:var(--accent-2)}
+.feat h3{font-size:18px}
+.feat p{color:var(--fg-2);font-size:15px}
+@media(max-width:900px){.feat{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.feat{grid-template-columns:1fr}}
+
+/* packages */
+.pk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;max-width:820px}
+.pk{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:14px;position:relative}
+.pk.pop{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.pk .tag{position:absolute;top:-11px;inset-inline-start:20px;background:var(--accent);color:#fff;font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px}
+.pk h3{font-size:21px}
+.pk .desc{color:var(--fg-2);font-size:15px;min-height:3.4em}
+.price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.price b{font-family:var(--display);font-size:36px;line-height:1}
+.price span{color:var(--fg-3);font-size:14px}
+.meta{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:13px;border:1px solid var(--line-2);border-radius:99px;padding:3px 10px;color:var(--fg-2);display:inline-flex;align-items:center;gap:6px}
+.pk ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+.pk li{display:flex;gap:8px;align-items:flex-start}
+.pk li svg{flex:none;margin-top:5px;color:var(--ok)}
+.pk .btn{margin-top:auto}
+.in-cart{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 40%,transparent)}
+.addons{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.ad{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--surface)}
+.ad div{flex:1;min-width:0}
+.ad b{display:block}
+.ad small{color:var(--fg-3)}
+.ad .p{font-family:var(--display);font-weight:600;white-space:nowrap}
+.toggle{width:44px;height:44px;border-radius:12px;border:1px solid var(--line-2);display:grid;place-items:center;flex:none}
+.toggle[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.vat-note{color:var(--fg-3);font-size:14px;margin-top:16px}
+
+/* work */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filters button{border:1px solid var(--line-2);border-radius:99px;padding:8px 16px;min-height:42px;font-weight:500;color:var(--fg-2)}
+.filters button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.work-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.proj{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface);display:flex;flex-direction:column}
+.proj .shot{aspect-ratio:16/10;position:relative;padding:14px;display:grid;align-content:start;gap:8px;overflow:hidden}
+.proj .shot .s-bar{display:flex;gap:5px;direction:ltr}.proj .shot .s-bar i{width:7px;height:7px;border-radius:9px;background:rgba(255,255,255,.5)}
+.proj .shot .s-h{width:62%;height:12px;border-radius:4px;background:rgba(255,255,255,.92);margin-top:14px}
+.proj .shot .s-h2{width:40%;height:12px;border-radius:4px;background:rgba(255,255,255,.92)}
+.proj .shot .s-b{width:30%;height:16px;border-radius:5px;margin-top:6px}
+.proj .shot .s-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.proj .shot .s-row i{height:38px;border-radius:7px;background:rgba(255,255,255,.18)}
+.proj .shot .s-art{position:absolute;inset-inline-end:-10%;bottom:-18%;width:52%;aspect-ratio:1;border-radius:50%;opacity:.9}
+.proj .info{padding:16px 18px;display:grid;gap:6px}
+.proj .info h3{font-size:18px}
+.proj .row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.concept{font-size:12px;color:var(--signal);border:1px solid color-mix(in srgb,var(--signal) 45%,transparent);border-radius:99px;padding:1px 9px}
+.stat-band{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--r);margin-bottom:34px;overflow:hidden}
+.stat-band div{padding:22px;border-inline-start:1px solid var(--line);display:grid}
+.stat-band div:first-child{border:0}
+.stat-band b{font-family:var(--display);font-size:clamp(30px,5vw,44px);line-height:1.1}
+.stat-band span{color:var(--fg-2);font-size:15px}
+@media(max-width:600px){.stat-band{grid-template-columns:1fr}.stat-band div{border-inline-start:0;border-top:1px solid var(--line)}}
+
+/* reviews */
+.rev-layout{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:start}
+@media(max-width:900px){.rev-layout{grid-template-columns:1fr}}
+.rev-empty{border:1px dashed var(--line-2);border-radius:var(--r);padding:36px 24px;text-align:center;display:grid;gap:10px;justify-items:center}
+.stars{display:flex;gap:4px;direction:ltr}
+.stars svg{width:22px;height:22px}
+.rev-list{display:grid;gap:14px}
+.rev{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:20px;display:grid;gap:10px}
+.rev .who{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--fg-2);font-size:14px}
+.card{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:24px}
+.card h3{font-size:22px;margin-bottom:6px}
+.star-pick{display:flex;gap:6px;direction:ltr;justify-content:flex-end}
+.star-pick button{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;color:var(--line-2)}
+.star-pick button.on{color:var(--signal)}
+
+/* forms */
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-weight:600;font-size:14px}
+.field input,.field textarea,.field select{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--accent)}
+.field .err{display:none;color:var(--bad);font-size:13px}
+.field.bad input,.field.bad textarea{border-color:var(--bad)}
+.field.bad .err{display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr}}
+.about-grid p{color:var(--fg-2);font-size:17px;margin-bottom:14px;max-width:62ch}
+.timeline{display:grid;gap:0;border-inline-start:1.5px solid var(--line-2);padding-inline-start:22px}
+.timeline div{position:relative;padding-bottom:22px}
+.timeline div::before{content:"";position:absolute;inset-inline-start:-29px;top:6px;width:12px;height:12px;border-radius:99px;background:var(--bg);border:2px solid var(--accent-2)}
+.timeline b{font-family:var(--mono);color:var(--accent-2);font-size:14px}
+.timeline h4{font-size:17px;margin:2px 0}
+.timeline p{color:var(--fg-2);font-size:15px;margin:0}
+.process{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:s}
+.process div{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--surface);counter-increment:s}
+.process div::before{content:"0" counter(s);font-family:var(--mono);color:var(--accent-2);font-size:13px}
+.process h4{font-size:17px;margin:6px 0 4px}
+.process p{color:var(--fg-2);font-size:14px}
+@media(max-width:900px){.process{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.process{grid-template-columns:1fr}}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.values div{display:grid;gap:6px}
+.values h4{font-size:18px}
+.values p{color:var(--fg-2);font-size:15px}
+@media(max-width:760px){.values{grid-template-columns:1fr}}
+
+/* support */
+.sup-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:start}
+@media(max-width:900px){.sup-grid{grid-template-columns:1fr}}
+.contact{display:grid;gap:12px}
+.ct{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--surface)}
+.ct .ic{width:44px;height:44px;border-radius:12px;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent-2);display:grid;place-items:center;flex:none}
+.ct div{flex:1;min-width:0}
+.ct small{color:var(--fg-3);display:block}
+.ct b{direction:ltr;display:inline-block;user-select:all}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:600;font-size:17px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--mono);color:var(--accent-2);font-size:22px;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--fg-2);padding-bottom:18px;max-width:65ch}
+
+/* CTA band */
+.cta-band{border:1px solid var(--line);border-radius:22px;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;background:radial-gradient(600px 200px at 85% 0%,color-mix(in srgb,var(--accent) 22%,transparent),transparent),var(--surface)}
+.cta-band h2{font-size:clamp(26px,4vw,38px)}
+
+footer{border-top:1px solid var(--line);padding-block:32px 40px;color:var(--fg-3);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer nav{display:flex;gap:16px;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{color:var(--fg)}
+
+
+/* polish + payments + details */
+.hero{position:relative}
+.hero::before{content:"";position:absolute;inset-inline-end:-12%;top:-35%;width:640px;height:640px;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 30%,transparent),transparent);pointer-events:none}
+.hero .wrap{position:relative}
+.hero h1 em{background:linear-gradient(90deg,var(--accent-2),var(--signal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn-primary{box-shadow:0 10px 26px -12px var(--accent)}
+.pk,.feat div{transition:transform .2s,border-color .2s}
+.pk:hover{transform:translateY(-4px);border-color:var(--line-2)}
+.ideal{font-size:13px;color:var(--signal)}
+.pb{display:inline-flex;align-items:center;justify-content:center;min-width:72px;height:38px;padding:0 12px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);font:700 14px var(--display);direction:ltr;white-space:nowrap}
+.paybadges{display:flex;gap:8px;flex-wrap:wrap}
+.paynote{margin-top:26px;display:grid;gap:8px}.paynote small{color:var(--fg-3)}
+.paygrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.paycard{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:20px;display:grid;gap:8px;justify-items:start}
+.paycard p{color:var(--fg-2);font-size:14px}
+.paysec{margin-top:64px}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.svc div{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:22px;display:grid;gap:8px;align-content:start;transition:border-color .2s,transform .2s}
+.svc div:hover{border-color:var(--accent);transform:translateY(-3px)}
+.svc i{font-style:normal;font-family:var(--mono);color:var(--accent-2);font-size:13px}
+.svc b{font-family:var(--display);font-size:18px}.svc p{color:var(--fg-2);font-size:15px}
+.cmp{overflow-x:auto;margin-top:40px;border:1px solid var(--line);border-radius:var(--r)}
+.cmp table{width:100%;border-collapse:collapse;min-width:480px}
+.cmp th,.cmp td{padding:14px 18px;text-align:start;border-bottom:1px solid var(--line)}
+.cmp th{font-family:var(--display);background:var(--bg-2)}.cmp tr:last-child td{border:0}.cmp td:first-child{color:var(--fg-2)}
+.payopts{border:0;padding:0;margin:0 0 14px;display:grid;gap:8px;min-width:0}
+.payopts legend{font-weight:600;font-size:14px;margin-bottom:8px;padding:0}
+.po{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer;min-height:56px}
+.po.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.po input{accent-color:var(--accent);width:18px;height:18px;flex:none}
+.po small{color:var(--fg-3);margin-inline-start:auto;font-size:12px;text-align:end}
+
+/* accounts */
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:rgba(3,6,14,.68)}
+.modal[hidden]{display:none}
+.modal .card{width:min(440px,100%);max-height:92dvh;overflow:auto}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg-2);padding:4px;border-radius:12px;margin-bottom:18px}
+.tabs button{min-height:42px;border-radius:9px;font-weight:600;color:var(--fg-2)}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--fg);box-shadow:0 0 0 1px var(--line-2)}
+.acc-on::after{content:"";position:absolute;top:8px;inset-inline-end:8px;width:9px;height:9px;border-radius:99px;background:var(--ok)}
+.acc-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:start}
+@media(max-width:900px){.acc-grid{grid-template-columns:1fr}}
+.ord{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:20px;display:grid;gap:10px;margin-bottom:14px}
+.ord .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ord ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ord li{display:flex;justify-content:space-between;gap:10px;color:var(--fg-2);font-size:15px}
+/* admin */
+.adm-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:26px}
+.adm-stats div{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:16px;display:grid;gap:2px}
+.adm-stats b{font-family:var(--display);font-size:28px;line-height:1.2}.adm-stats span{color:var(--fg-2);font-size:14px}
+.adm-bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:6px}
+.ord select{background:var(--bg-2);border:1px solid var(--line-2);border-radius:10px;padding:6px 10px;min-height:40px}
+.ord small{display:block}
+.cust-row{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:12px 16px;margin-bottom:10px}
+/* checkout steps */
+.stepper{display:flex;justify-content:space-between;gap:8px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.stepper span{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--fg-3);position:relative}
+.stepper i{width:28px;height:28px;border-radius:99px;border:1.5px solid var(--line-2);display:grid;place-items:center;font-style:normal;font-size:13px;font-family:var(--mono)}
+.stepper .on{color:var(--fg)}.stepper .on i{background:var(--accent);border-color:var(--accent);color:#fff}
+.paysum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.paysum div{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:14px;display:grid;gap:2px}
+.paysum small{color:var(--fg-3);font-size:12px}.paysum b{font-family:var(--display);font-size:20px}
+.paysum div:last-child{border-color:var(--accent)}
+.ph{font-size:17px;margin-bottom:12px}
+.paybtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border-radius:12px;font-weight:700;font-size:16px;margin-bottom:10px;transition:transform .15s,filter .2s}
+.paybtn:hover{filter:brightness(1.12)}.paybtn:active{transform:scale(.98)}
+.paybtn.apple{background:#000;color:#fff;border:1px solid #4a4a4a}
+.paybtn.paypal{background:#FFC439;color:#111}
+.paybtn.card{background:var(--surface);border:1px solid var(--line-2);margin:0}
+.paybtn.card .pb{border:0;background:none;height:auto}
+.or{text-align:center;color:var(--fg-3);font-size:13px;margin:14px 0 10px;display:flex;align-items:center;gap:10px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+
+.overlay{position:fixed;inset:0;background:rgba(3,6,14,.6);z-index:70;opacity:0;pointer-events:none;transition:opacity .25s}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(440px,100%);background:var(--bg);border-inline-start:1px solid var(--line);z-index:80;display:flex;flex-direction:column;transform:translateX(-102%);transition:transform .3s cubic-bezier(.2,.8,.2,1);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px)}
+.drawer.open{transform:none}
+.d-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.d-head h2{font-size:22px}
+.d-body{flex:1;overflow-y:auto;padding:16px 20px}
+.d-foot{border-top:1px solid var(--line);padding:16px 20px;display:grid;gap:8px}
+.ci{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.ci div{flex:1;min-width:0}
+.ci small{color:var(--fg-3)}
+.ci .p{font-family:var(--display);font-weight:600;white-space:nowrap}
+.rm{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;color:var(--fg-3)}
+.rm:hover{color:var(--bad);background:var(--surface)}
+.sum{display:flex;justify-content:space-between;color:var(--fg-2);font-size:15px}
+.sum.total{color:var(--fg);font-weight:700;font-size:19px;font-family:var(--display)}
+.empty{text-align:center;padding:48px 12px;color:var(--fg-2);display:grid;gap:10px;justify-items:center}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps i{flex:1;height:4px;border-radius:9px;background:var(--line)}
+.steps i.on{background:var(--accent)}
+.done{text-align:center;display:grid;gap:10px;justify-items:center;padding:26px 0}
+.done .ok{width:72px;height:72px;border-radius:99px;display:grid;place-items:center;background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translate(-50%,20px);background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;opacity:0;transition:.25s;z-index:90;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<header>
+  <div class="wrap nav">
+    <a href="#home" class="brand" aria-label="Vylor Solution">
+      <span class="mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 14 8-14"/></svg></span>
+      <b>Vylor <span>Solution</span></b>
+    </a>
+    <nav class="links" aria-label="الأقسام">
+      <a href="#home">الرئيسية</a><a href="#packages">الباقات والأسعار</a><a href="#work">مشاريعنا</a><a href="#reviews">آراء العملاء</a><a href="#about">من نحن</a><a href="#support">خدمة العملاء</a>
+    </nav>
+    <div class="nav-end">
+      <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الفاتح والداكن"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <a class="icon-btn" href="#account" id="accBtn" aria-label="تسجيل الدخول"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></a>
+      <button class="icon-btn" id="cartBtn" aria-label="السلة"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg><span class="badge num" id="cartCount" data-n="0">0</span></button>
+      <button class="icon-btn burger" id="burger" aria-label="القائمة" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+  <nav class="wrap mnav" id="mnav" aria-label="القائمة للموبايل">
+    <a href="#home">الرئيسية</a><a href="#packages">الباقات والأسعار</a><a href="#work">مشاريعنا</a><a href="#reviews">آراء العملاء</a><a href="#about">من نحن</a><a href="#support">خدمة العملاء</a>
+  </nav>
+</header>
+
+<main>
+<!-- ================= HOME ================= -->
+<div class="view" id="v-home">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">منذ 2014 · 12 سنة في تصميم المواقع</span>
+        <h1 style="margin-top:14px">موقعك الجاهز<br>يبدأ <em>من هنا</em></h1>
+        <p class="lead">نصمم ونبرمج مواقع ومتاجر إلكترونية سريعة، بتشتغل على كل الأجهزة، وبتجيبلك عملاء. اختار باقتك، ضيفها للسلة، واحنا نكمل الباقي.</p>
+        <div class="hero-cta">
+          <a href="#packages" class="btn btn-primary">شوف الباقات والأسعار</a>
+          <a href="#work" class="btn btn-line">مشاريعنا السابقة</a>
+        </div>
+        <div class="since">
+          <div><b class="num">12</b><span>سنة خبرة</span></div>
+          <div><b class="num">54</b><span>مشروع سلّمناه</span></div>
+          <div><b class="num">350</b><span>ريال تبدأ الباقات</span></div>
+        </div>
+        <div class="paynote"><small>ندعم الدفع عبر</small><div class="paybadges"></div></div>
+      </div>
+      <div class="browser" aria-hidden="true">
+        <div class="bbar"><div class="dots"><i></i><i></i><i></i></div><div class="url">https://<b id="typed">yourbrand.sa</b><span class="caret"></span></div></div>
+        <div class="bpage">
+          <div class="b-nav"><div class="logo"></div><div class="ln"><i></i><i></i><i></i></div></div>
+          <div class="blk b-hero"><div><div class="t1"></div><div class="t2"></div><div class="t3"></div><div class="cta"></div></div><div class="img"></div></div>
+          <div class="b-cards"><div></div><div></div><div></div></div>
+        </div>
+        <div class="lh">
+          <div class="ring"><svg viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" cx="18" cy="18" r="15" stroke-dasharray="94.2" stroke-dashoffset="0" transform="rotate(-90 18 18)"/><text x="18" y="22" text-anchor="middle">100</text></svg>Performance</div>
+          <div class="ring"><svg viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" cx="18" cy="18" r="15" stroke-dasharray="94.2" stroke-dashoffset="0" transform="rotate(-90 18 18)"/><text x="18" y="22" text-anchor="middle">100</text></svg>SEO</div>
+          <div class="ring"><svg viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" cx="18" cy="18" r="15" stroke-dasharray="94.2" stroke-dashoffset="0" transform="rotate(-90 18 18)"/><text x="18" y="22" text-anchor="middle">100</text></svg>Mobile</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">ليه Vylor</span><h2>كل اللي موقعك محتاجه في مكان واحد</h2></div>
+      <div class="feat">
+        <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg><h3>سريع جداً</h3><p>صفحات خفيفة بتفتح في أقل من ثانيتين، وده بيفرق في ترتيبك على جوجل.</p></div>
+        <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><h3>موبايل أولاً</h3><p>أغلب عملائك جايين من الجوال، فبنصمم للموبايل الأول وبعدين الكمبيوتر.</p></div>
+        <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/><path d="M15 5v14" /></svg><h3>عربي وإنجليزي</h3><p>دعم كامل للعربي من اليمين لليسار، ونسخة إنجليزية لو محتاجها.</p></div>
+        <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><h3>دعم بعد التسليم</h3><p>مش بنسلّم ونختفي. فيه دعم فني مجاني بعد الإطلاق وباقات صيانة شهرية.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">خدماتنا</span><h2>إيه اللي نقدر نعمله لك؟</h2><p class="muted">من أول الفكرة لحد ما موقعك يشتغل ويجيب طلبات.</p></div>
+      <div class="svc" id="svc"></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">الأكثر طلباً</span><h2>باقات بأسعار واضحة</h2><p class="muted">من غير مفاجآت. السعر اللي تشوفه هو اللي هتدفعه، والضريبة واضحة في السلة.</p></div>
+      <div class="pk-grid" id="homePk"></div>
+      <div style="margin-top:20px"><a href="#packages" class="btn btn-line">كل الباقات والإضافات</a></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0"><div class="wrap" id="paySecHome"></div></section>
+
+  <section style="padding-top:0">
+    <div class="wrap"><div class="cta-band"><div><h2>عندك فكرة موقع؟</h2><p class="muted" style="margin-top:6px">كلمنا على واتساب ونرد عليك في نفس اليوم.</p></div><a href="#support" class="btn btn-primary">تواصل معنا</a></div></div>
+  </section>
+</div>
+
+<!-- ================= PACKAGES ================= -->
+<div class="view" id="v-packages">
+  <div class="page-hero"><div class="wrap"><span class="eyebrow">الباقات والأسعار</span><h1>اختار الباقة المناسبة لشغلك</h1><p>كل الباقات بتشمل تصميم مخصص، موقع متجاوب مع الموبايل، شهادة أمان SSL، وتدريب على إدارة الموقع.</p></div></div>
+  <section>
+    <div class="wrap">
+      <div class="pk-grid" id="allPk"></div>
+      <div class="cmp" id="cmp"></div>
+      <div class="sec-head" style="margin-top:64px"><span class="eyebrow">إضافات</span><h2>كمّل موقعك</h2><p class="muted">ضيف اللي تحتاجه مع الباقة.</p></div>
+      <div class="addons" id="addons"></div>
+      <p class="vat-note">الأسعار بالريال السعودي وغير شاملة ضريبة القيمة المضافة 15%.</p>
+      <div id="paySecPk" class="paysec"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= WORK ================= -->
+<div class="view" id="v-work">
+  <div class="page-hero"><div class="wrap"><span class="eyebrow">مشاريعنا السابقة</span><h1>54 مشروع في 12 سنة</h1><p>متاجر، مطاعم، شركات، ومنصات مخصصة. دي نماذج من أسلوبنا في التصميم لكل نوع من المواقع.</p></div></div>
+  <section>
+    <div class="wrap">
+      <div class="stat-band">
+        <div><b class="num">54</b><span>مشروع تم تسليمه</span></div>
+        <div><b class="num">12</b><span>سنة في المجال</span></div>
+        <div><b class="num">4</b><span>مجالات: متاجر، مطاعم، شركات، منصات</span></div>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="تصفية المشاريع"></div>
+      <div class="work-grid" id="workGrid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= REVIEWS ================= -->
+<div class="view" id="v-reviews">
+  <div class="page-hero"><div class="wrap"><span class="eyebrow">Reviews · آراء العملاء</span><h1>رأيك بيفرق معانا</h1><p>اشتغلت معانا قبل كده؟ قيّم تجربتك. التقييمات بتتراجع وبتتنشر هنا.</p></div></div>
+  <section>
+    <div class="wrap rev-layout">
+      <div>
+        <h2 style="font-size:24px;margin-bottom:16px">تقييمات العملاء</h2>
+        <div id="revList"></div>
+      </div>
+      <form class="card" id="revForm" novalidate>
+        <h3>اكتب تقييمك</h3>
+        <p class="muted" style="margin-bottom:18px">التقييم هيتبعتلنا على واتساب، ونراجعه وننشره.</p>
+        <div class="field"><label>تقييمك</label><div class="star-pick" id="starPick" role="radiogroup" aria-label="عدد النجوم"></div></div>
+        <div class="two">
+          <div class="field" id="rf-name"><label for="r-name">الاسم</label><input id="r-name" autocomplete="name"><span class="err">اكتب اسمك</span></div>
+          <div class="field"><label for="r-proj">نوع المشروع</label><select id="r-proj"><option>متجر إلكتروني</option><option>موقع شركة</option><option>موقع مطعم</option><option>صفحة هبوط</option><option>منصة مخصصة</option></select></div>
+        </div>
+        <div class="field" id="rf-text"><label for="r-text">تجربتك معانا</label><textarea id="r-text" rows="4" placeholder="احكيلنا عن تجربتك..."></textarea><span class="err">اكتب تقييمك (10 حروف على الأقل)</span></div>
+        <button class="btn btn-primary btn-block" type="submit">جهّز التقييم للإرسال</button>
+        <a class="btn btn-primary btn-block" id="revSend" target="_blank" rel="noopener" hidden style="margin-top:10px">أرسل على واتساب</a>
+      </form>
+    </div>
+  </section>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<div class="view" id="v-about">
+  <div class="page-hero"><div class="wrap"><span class="eyebrow">من نحن</span><h1>12 سنة بنبني مواقع بتشتغل</h1><p>Vylor Solution استوديو تصميم وبرمجة مواقع. بدأنا سنة 2014، ومن وقتها سلّمنا 54 مشروع لأصحاب أعمال في مجالات مختلفة.</p></div></div>
+  <section>
+    <div class="wrap about-grid">
+      <div>
+        <h2 style="font-size:30px;margin-bottom:16px">قصتنا</h2>
+        <p>بدأنا بفكرة بسيطة: صاحب أي مشروع يستاهل موقع محترم من غير ما يدفع أرقام مبالغ فيها أو يستنى شهور.</p>
+        <p>على مدار 12 سنة اتعلمنا إن الموقع الناجح مش بس شكل حلو. الموقع الناجح سريع، واضح، سهل يتطلب منه، وبيقيس النتايج. وده اللي بنركز عليه في كل مشروع.</p>
+        <p>النهارده بنقدم باقات جاهزة بأسعار واضحة لمعظم الأنشطة، وحلول مخصصة للمشاريع الأكبر.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:18px">رحلتنا</h3>
+        <div class="timeline">
+          <div><b class="num">2014</b><h4>البداية</h4><p>أول مواقع تعريفية لشركات صغيرة.</p></div>
+          <div><b class="num">2018</b><h4>المتاجر الإلكترونية</h4><p>بدأنا نبني متاجر كاملة مع بوابات دفع.</p></div>
+          <div><b class="num">2022</b><h4>المطاعم والطلبات</h4><p>مواقع طلب مباشر للمطاعم من غير عمولات التطبيقات.</p></div>
+          <div><b class="num">2026</b><h4>54 مشروع</h4><p>وباقات جاهزة لكل نوع نشاط.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">طريقة شغلنا</span><h2>من الفكرة للإطلاق في 5 خطوات</h2></div>
+      <div class="process">
+        <div><h4>نفهم مشروعك</h4><p>مكالمة نعرف فيها نشاطك وعملاءك وهدف الموقع.</p></div>
+        <div><h4>التصميم</h4><p>نصمم الشكل ونراجعه معاك لحد ما يعجبك.</p></div>
+        <div><h4>البرمجة</h4><p>نحوّل التصميم لموقع سريع ومتجاوب.</p></div>
+        <div><h4>الإطلاق</h4><p>نربط الدومين ونختبر كل حاجة وننشر.</p></div>
+        <div><h4>الدعم</h4><p>نفضل معاك بعد الإطلاق لأي تعديل أو مشكلة.</p></div>
+      </div>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">قيمنا</span><h2>اللي بنلتزم بيه</h2></div>
+      <div class="values">
+        <div><h4>الوضوح</h4><p>سعر معروف، مدة معروفة، ومراحل واضحة من أول يوم.</p></div>
+        <div><h4>الجودة</h4><p>كود نظيف وموقع سريع، مش قالب جاهز متعدّل.</p></div>
+        <div><h4>الالتزام</h4><p>بنسلّم في الميعاد، ولو فيه تأخير بنقولك قبلها.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= SUPPORT ================= -->
+<div class="view" id="v-support">
+  <div class="page-hero"><div class="wrap"><span class="eyebrow">خدمة العملاء</span><h1>إزاي نقدر نساعدك؟</h1><p>عندك سؤال عن باقة، أو محتاج دعم فني لموقعك؟ ابعتلنا وهنرد عليك.</p></div></div>
+  <section>
+    <div class="wrap sup-grid">
+      <div class="contact">
+        <div class="ct"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg></span><div><small>واتساب</small><b class="num" id="waText"></b></div><button class="btn btn-line" id="copyWa" type="button" style="min-height:44px;padding:0 14px">نسخ</button></div>
+        <div class="ct"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><small>مواعيد العمل</small><span id="hoursText"></span></div></div>
+        <a class="btn btn-primary" id="waDirect" target="_blank" rel="noopener">افتح محادثة واتساب</a>
+        <div style="margin-top:22px">
+          <h2 style="font-size:24px;margin-bottom:4px">أسئلة شائعة</h2>
+          <details><summary>المشروع بياخد قد إيه؟</summary><p>موقع المطعم حوالي 14 يوم، والمتجر من 3 لـ 4 أسابيع حسب عدد المنتجات. المدة الدقيقة بتتحدد بعد أول مكالمة.</p></details>
+          <details><summary>الدفع بيكون إزاي؟</summary><p>بنقسم المبلغ على دفعتين: 50% عند البدء و50% قبل الإطلاق. وتقدر تدفع عبر PayPal أو بتحويل بنكي.</p></details>
+          <details><summary>هل لازم أدخل بيانات بطاقتي في الموقع؟</summary><p>لأ. الموقع بيسجّل طريقة الدفع اللي اخترتها بس، والدفع نفسه بيتم على PayPal أو بتحويل بنكي بعد تأكيد الطلب.</p></details>
+          <details><summary>إيه اللي بيحصل بعد ما أبعت الطلب؟</summary><p>بنراجع الطلب ونتواصل معاك على واتساب في نفس اليوم، نأكد التفاصيل والمدة، وبعدها ندفع الدفعة الأولى ونبدأ التصميم.</p></details>
+          <details><summary>هل الدومين والاستضافة داخلين في السعر؟</summary><p>لأ، ممكن تضيفهم من صفحة الباقات كإضافة لسنة كاملة، أو تستخدم دومين عندك بالفعل.</p></details>
+          <details><summary>أقدر أعدّل الموقع بنفسي بعد التسليم؟</summary><p>أيوه، بندربك على لوحة التحكم عشان تغيّر النصوص والصور والأسعار بنفسك.</p></details>
+          <details><summary>لو حصلت مشكلة بعد الإطلاق؟</summary><p>كل باقة معاها فترة دعم فني مجاني، وبعدها تقدر تشترك في باقة الصيانة الشهرية.</p></details>
+        </div>
+      </div>
+      <form class="card" id="supForm" novalidate>
+        <h3>ابعتلنا رسالة</h3>
+        <p class="muted" style="margin-bottom:18px">الرسالة هتتبعت على واتساب خدمة العملاء.</p>
+        <div class="two">
+          <div class="field" id="sf-name"><label for="s-name">الاسم</label><input id="s-name" autocomplete="name"><span class="err">اكتب اسمك</span></div>
+          <div class="field" id="sf-phone"><label for="s-phone">رقم الجوال</label><input id="s-phone" type="tel" inputmode="tel" dir="ltr" style="text-align:right" placeholder="05XXXXXXXX" autocomplete="tel"><span class="err">رقم جوال غير صحيح</span></div>
+        </div>
+        <div class="field"><label for="s-type">نوع الطلب</label><select id="s-type"><option>استفسار عن باقة</option><option>دعم فني لموقع موجود</option><option>مشروع مخصص</option><option>أخرى</option></select></div>
+        <div class="field" id="sf-msg"><label for="s-msg">رسالتك</label><textarea id="s-msg" rows="5"></textarea><span class="err">اكتب رسالتك</span></div>
+        <button class="btn btn-primary btn-block" type="submit">جهّز الرسالة</button>
+        <a class="btn btn-primary btn-block" id="supSend" target="_blank" rel="noopener" hidden style="margin-top:10px">أرسل على واتساب</a>
+      </form>
+    </div>
+  </section>
+</div>
+<!-- ================= ADMIN ================= -->
+<div class="view" id="v-admin">
+  <div class="page-hero"><div class="wrap"><span class="eyebrow">ADMIN · لوحة التحكم</span><h1>إدارة الطلبات والعملاء</h1><p>تابع الطلبات، غيّر حالتها، وتواصل مع العملاء.</p></div></div>
+  <section><div class="wrap" id="adminBody"></div></section>
+</div>
+
+<!-- ================= ACCOUNT ================= -->
+<div class="view" id="v-account">
+  <div class="page-hero"><div class="wrap"><span class="eyebrow">حسابي</span><h1>طلباتك في مكان واحد</h1><p>تابع طلباتك وطريقة الدفع اللي اخترتها.</p></div></div>
+  <section><div class="wrap" id="accBody"></div></section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:var(--fg);direction:ltr;display:inline-block">Vylor Solution</b> · منذ 2014 · <span id="yr"></span>©</div>
+    <div class="paybadges"></div>
+    <nav aria-label="روابط سريعة"><a href="#packages">الباقات</a><a href="#work">مشاريعنا</a><a href="#reviews">آراء العملاء</a><a href="#about">من نحن</a><a href="#support">خدمة العملاء</a></nav>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="d-head"><h2 id="dTitle">السلة</h2><button class="icon-btn" id="closeCart" aria-label="إغلاق"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="d-body" id="dBody"></div>
+  <div class="d-foot" id="dFoot"></div>
+</aside>
+<div class="modal" id="auth" hidden role="dialog" aria-modal="true" aria-labelledby="authT">
+  <form class="card" id="authForm" novalidate>
+    <div class="tabs" id="authTabs" role="tablist"><button type="button" role="tab" data-m="signup" aria-selected="true">حساب جديد</button><button type="button" role="tab" data-m="signin" aria-selected="false">دخول</button></div>
+    <h3 id="authT">إنشاء حساب جديد</h3>
+    <p class="muted" style="margin-bottom:16px">تابع طلباتك وادفع أسرع في كل مرة.</p>
+    <div class="field su"><label for="a-name">الاسم</label><input id="a-name" autocomplete="name"></div>
+    <div class="field su"><label for="a-phone">رقم الجوال</label><input id="a-phone" type="tel" inputmode="tel" dir="ltr" style="text-align:right" placeholder="05XXXXXXXX" autocomplete="tel"></div>
+    <div class="field em"><label for="a-email">الإيميل</label><input id="a-email" type="email" dir="ltr" style="text-align:right" autocomplete="email"></div>
+    <div class="field pw"><label for="a-pass">كلمة المرور</label><input id="a-pass" type="password" dir="ltr" style="text-align:right" autocomplete="new-password"></div>
+    <div class="field ot" style="display:none"><label for="a-code">كود التأكيد</label><input id="a-code" inputmode="numeric" autocomplete="one-time-code" dir="ltr" maxlength="10" style="text-align:center;letter-spacing:.3em;font-size:20px"></div>
+    <button type="button" class="btn btn-block" id="a-resend" style="display:none;color:var(--fg-2);min-height:40px;margin-bottom:4px">إعادة إرسال الكود</button>
+    <button type="button" class="btn btn-block" id="a-forgot" style="display:none;color:var(--fg-2);min-height:40px;margin-bottom:4px">نسيت كلمة المرور؟</button>
+    <p id="a-err" role="alert" style="color:var(--bad);font-size:14px;min-height:1.5em;margin:0 0 6px"></p>
+    <button class="btn btn-primary btn-block" id="a-go" type="submit">إنشاء الحساب</button>
+    <button class="btn btn-block" id="authSkip" type="button" style="margin-top:6px;color:var(--fg-2)">المتابعة كزائر</button>
+  </form>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ===== الإعدادات – عدّل هنا ===== */
+const CONFIG = {
+  whatsapp: "966570448070",               // رقم واتساب الشركة (دولي بدون +)
+  hours: "الأحد – الخميس · 9 ص – 6 م",     // مواعيد العمل
+  vat: 0.15,
+  paypalMe: "mazen803",
+  emailCode: false,   // false = رابط تفعيل بالإيميل (يشتغل مباشرة). true = كود 6 أرقام (يحتاج SMTP خاص وتعديل قالب Confirm signup في Supabase)
+  adminEmails: ["mazenothman719@gmail.com"],   // إيميلات الأدمن
+  supabase: {url:"https://vvvuswsksmcgkkjjnxdf.supabase.co", key:"sb_publishable_ZhhCPhfk9sFunItwcwlBKA_XVZjUHam"},   // ← ألصق هنا Project URL و Publishable Key من Supabase (Project Settings → API)
+  bank: {bankName:"",holder:"Mazen Othman",iban:"SA5480207189772222121016"}   // بيانات حسابك البنكي لتظهر للعميل عند اختيار التحويل
+};
+const PACKAGES = [
+  {id:"restaurant", name:"موقع مطعم مع طلبات", desc:"منيو، سلة، توصيل أو استلام، وطلبات على واتساب.", price:350, days:"14 يوم",
+   ideal:"مناسبة للمطاعم والكافيهات والمطابخ المنزلية",
+   feat:["منيو بالصور والأسعار والتصنيفات","سلة وتحديد موقع التوصيل أو الاستلام","استقبال الطلبات على واتساب","تصميم مخصص ومتجاوب + شهادة SSL","تدريب على إدارة الموقع","دعم فني 30 يوم"], cat:"مطاعم"},
+  {id:"store", name:"متجر إلكتروني", desc:"متجر متكامل للبيع أونلاين مع الدفع الإلكتروني.", price:650, days:"3–4 أسابيع", pop:true,
+   ideal:"مناسب للعطور والملابس والهدايا وأي نشاط يبيع أونلاين",
+   feat:["حتى 500 منتج بصور وتصنيفات","ربط الدفع: مدى، Apple Pay، فيزا، PayPal","إدارة الطلبات والمخزون","تصميم مخصص ومتجاوب + شهادة SSL","تدريب على إدارة المتجر","دعم فني 60 يوم"], cat:"متاجر"},
+];
+const ADDONS = [
+  {id:"domain", name:"دومين + استضافة لمدة سنة", note:"‎.com أو ‎.sa", price:399},
+  {id:"brand",  name:"لوجو وهوية بصرية", note:"لوجو، ألوان، وخطوط", price:1200},
+  {id:"seo",    name:"تهيئة متقدمة لمحركات البحث", note:"SEO لـ 10 كلمات مفتاحية", price:899},
+  {id:"en",     name:"نسخة إنجليزية", note:"ترجمة وتهيئة كاملة", price:999},
+  {id:"care",   name:"صيانة شهرية", note:"تحديثات ونسخ احتياطي وتعديلات", price:299, unit:"/ شهر"},
+];
+/* مشاريع: دي نماذج تصميم (concept). استبدلها بمشاريعك الحقيقية: name, cat, link (اختياري), concept:false */
+const PROJECTS = [
+  {name:"متجر عطور فاخر", cat:"متاجر", c1:"#3B2A4F", c2:"#C9A15B", btn:"#C9A15B", concept:true},
+  {name:"مطعم برجر – طلب أونلاين", cat:"مطاعم", c1:"#B5361C", c2:"#FFB547", btn:"#FFB547", concept:true},
+  {name:"مكتب محاماة واستشارات", cat:"شركات", c1:"#14243D", c2:"#6F8BB8", btn:"#E8D5A8", concept:true},
+  {name:"منصة حجوزات عيادة أسنان", cat:"منصات", c1:"#0E6E6A", c2:"#7FE0D0", btn:"#FFFFFF", concept:true},
+  {name:"متجر قهوة مختصة", cat:"متاجر", c1:"#3A2418", c2:"#C88B5A", btn:"#F1E3D3", concept:true},
+  {name:"شركة مقاولات وتشطيبات", cat:"شركات", c1:"#2B2F36", c2:"#F2B33D", btn:"#F2B33D", concept:true},
+  {name:"كافيه وحلويات", cat:"مطاعم", c1:"#D9708A", c2:"#FFE1E8", btn:"#FFFFFF", concept:true},
+  {name:"أكاديمية دورات أونلاين", cat:"منصات", c1:"#2F3DB8", c2:"#8EA2FF", btn:"#FFB547", concept:true},
+  {name:"متجر ملابس رياضية", cat:"متاجر", c1:"#111418", c2:"#4ADE80", btn:"#4ADE80", concept:true},
+];
+/* تقييمات العملاء الحقيقية – ضيفها هنا بعد مراجعتها: {name:"", project:"", stars:5, text:"", date:""} */
+const REVIEWS = [];
+
+/* ===== helpers ===== */
+const $ = s=>document.querySelector(s), $$ = s=>[...document.querySelectorAll(s)];
+const sar = n => n.toLocaleString("en-US") + " ر.س";
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CHECK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+const STAR = f=>`<svg viewBox="0 0 24 24" fill="${f?'currentColor':'none'}" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>`;
+const ALL = Object.fromEntries([...PACKAGES.map(p=>[p.id,{...p,kind:"pkg"}]),...ADDONS.map(a=>[a.id,{...a,kind:"add"}])]);
+let tt; const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),1600)};
+const validPhone = v => /^\+?\d{8,15}$/.test(v.replace(/[\s-]/g,""));
+const wa = text => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
+
+/* ===== payments / services / compare ===== */
+const PAY={
+  paypal:{name:"PayPal",note:"ادفع أونلاين عبر PayPal",b:'<span class="pb"><span style="color:var(--accent-2)">Pay</span><span style="color:var(--signal)">Pal</span></span>'},
+  bank:{name:"تحويل بنكي",note:"تحويل مباشر لحسابنا البنكي",b:'<span class="pb">تحويل بنكي</span>'}
+};
+const PAYB=Object.values(PAY).map(p=>p.b).join("");
+const PAYSEC=`<div class="sec-head"><span class="eyebrow">طرق الدفع</span><h2>ادفع بالطريقة اللي تناسبك</h2><p class="muted">طريقتين للدفع، والمبلغ بيتقسم على دفعتين.</p></div>
+<div class="paygrid">${Object.values(PAY).map(p=>`<div class="paycard">${p.b}<b>${p.name}</b><p>${p.note}</p></div>`).join("")}</div>
+<div class="values" style="margin-top:26px"><div><h4>50% عند البدء</h4><p>الدفعة الأولى بعد تأكيد التفاصيل، وبيها نبدأ التصميم.</p></div><div><h4>50% قبل الإطلاق</h4><p>تشوف الموقع كامل وتجربه، وبعدها تدفع الباقي.</p></div><div><h4>من غير بيانات بطاقة هنا</h4><p>الدفع بيتم على PayPal أو بتحويل بنكي، مش داخل الموقع.</p></div></div>`;
+$$(".paybadges").forEach(e=>e.innerHTML=PAYB);
+$("#paySecHome").innerHTML=PAYSEC;$("#paySecPk").innerHTML=PAYSEC;
+const SVC=[["تصميم مواقع تعريفية","موقع احترافي لشركتك أو نشاطك بهوية واضحة ومحتوى منظم."],["متاجر إلكترونية","منتجات وسلة وطلبات ودفع إلكتروني وإدارة مخزون."],["مواقع مطاعم","منيو وطلب مباشر من غير عمولات تطبيقات التوصيل."],["صفحات هبوط","صفحة واحدة مركّزة لحملاتك الإعلانية تحوّل الزائر لعميل."],["تحسين محركات البحث","هيكلة وسرعة وكلمات مفتاحية عشان تظهر في جوجل."],["صيانة ودعم فني","تحديثات ونسخ احتياطي وتعديلات شهرية على موقعك."]];
+$("#svc").innerHTML=SVC.map((x,i)=>`<div><i>0${i+1}</i><b>${x[0]}</b><p>${x[1]}</p></div>`).join("");
+const [P1,P2]=PACKAGES,OK='<span style="color:var(--ok)">✓</span>';
+$("#cmp").innerHTML=`<table><thead><tr><th></th><th>${P1.name}</th><th>${P2.name}</th></tr></thead><tbody>
+<tr><td>السعر</td><td class="num">${sar(P1.price)}</td><td class="num">${sar(P2.price)}</td></tr>
+<tr><td>مدة التسليم</td><td>${P1.days}</td><td>${P2.days}</td></tr>
+<tr><td>المحتوى</td><td>منيو بالصور</td><td>حتى 500 منتج</td></tr>
+<tr><td>استقبال الطلبات</td><td>واتساب</td><td>لوحة طلبات ومخزون</td></tr>
+<tr><td>دفع إلكتروني (مدى، فيزا، Apple Pay، PayPal)</td><td>—</td><td>${OK}</td></tr>
+<tr><td>تصميم متجاوب + SSL + تدريب</td><td>${OK}</td><td>${OK}</td></tr>
+<tr><td>الدعم الفني المجاني</td><td>30 يوم</td><td>60 يوم</td></tr></tbody></table>`;
+
+/* ===== cart ===== */
+let cart=[]; try{cart=JSON.parse(localStorage.getItem("vy_cart")||"[]").filter(id=>ALL[id])}catch(e){cart=[]}
+const save=()=>{try{localStorage.setItem("vy_cart",JSON.stringify(cart))}catch(e){}};
+const inCart=id=>cart.includes(id);
+function toggle(id){
+  if(inCart(id)){cart=cart.filter(x=>x!==id);toast("اتشالت من السلة")}
+  else{cart.push(id);toast(`تمت إضافة "${ALL[id].name}"`)}
+  save();sync();
+}
+const sub=()=>cart.reduce((s,id)=>s+ALL[id].price,0);
+function sync(){
+  $("#cartCount").textContent=cart.length;$("#cartCount").dataset.n=cart.length;
+  $$("[data-add]").forEach(b=>{const on=inCart(b.dataset.add);
+    if(b.classList.contains("toggle")){b.setAttribute("aria-pressed",on);b.innerHTML=on?CHECK:'+';b.setAttribute("aria-label",(on?"شيل ":"أضف ")+ALL[b.dataset.add].name)}
+    else{b.classList.toggle("btn-primary",!on);b.classList.toggle("in-cart",on);b.innerHTML=on?CHECK+" في السلة":"أضف للسلة"}});
+  if($("#drawer").classList.contains("open")&&step===0)renderCart();
+}
+
+/* ===== render packages / addons ===== */
+const pkCard=p=>`<article class="pk ${p.pop?'pop':''}">${p.pop?'<span class="tag">الأكثر طلباً</span>':''}
+  <h3>${p.name}</h3><p class="desc">${p.desc}</p>${p.ideal?`<p class="ideal">${p.ideal}</p>`:""}
+  <div class="price">${p.from?'<span>يبدأ من</span>':''}<b class="num">${p.price.toLocaleString("en-US")}</b><span>ر.س</span></div>
+  <div class="meta"><span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>التسليم: ${p.days}</span></div>
+  <ul>${p.feat.map(f=>`<li>${CHECK}<span>${f}</span></li>`).join("")}</ul>
+  <button class="btn btn-primary" data-add="${p.id}">أضف للسلة</button></article>`;
+$("#homePk").innerHTML=PACKAGES.map(pkCard).join("");
+$("#allPk").innerHTML=PACKAGES.map(pkCard).join("");
+$("#addons").innerHTML=ADDONS.map(a=>`<div class="ad"><div><b>${a.name}</b><small>${a.note}</small></div><span class="p num">${a.price.toLocaleString("en-US")} ر.س${a.unit?` <small>${a.unit}</small>`:''}</span><button class="toggle" data-add="${a.id}" aria-pressed="false">+</button></div>`).join("");
+document.addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(b)toggle(b.dataset.add)});
+
+/* ===== work ===== */
+const cats=["الكل",...new Set(PROJECTS.map(p=>p.cat))];
+let curCat="الكل";
+function renderWork(){
+  $("#filters").innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===curCat}" data-cat="${c}">${c}</button>`).join("");
+  $("#workGrid").innerHTML=PROJECTS.filter(p=>curCat==="الكل"||p.cat===curCat).map(p=>`
+    <article class="proj"><div class="shot" style="background:linear-gradient(140deg,${p.c1},${p.c1} 55%,${p.c2})" aria-hidden="true">
+      <div class="s-bar"><i></i><i></i><i></i></div><div class="s-h"></div><div class="s-h2"></div><div class="s-b" style="background:${p.btn}"></div>
+      <div class="s-row"><i></i><i></i><i></i></div><div class="s-art" style="background:radial-gradient(circle at 35% 35%,${p.c2},transparent 70%)"></div></div>
+      <div class="info"><h3>${esc(p.name)}</h3><div class="row"><span class="chip">${p.cat}</span>${p.concept?'<span class="concept">نموذج تصميم</span>':(p.link?`<a href="${p.link}" target="_blank" rel="noopener" style="color:var(--accent-2);font-weight:600">زيارة الموقع</a>`:'')}</div></div></article>`).join("");
+}
+$("#filters").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;curCat=b.dataset.cat;renderWork()});
+renderWork();
+
+/* ===== reviews ===== */
+function renderReviews(){
+  if(!REVIEWS.length){
+    $("#revList").innerHTML=`<div class="rev-empty"><div class="stars" style="color:var(--line-2)">${STAR(0).repeat(5)}</div><b>التقييمات المعتمدة هتظهر هنا</b><p class="muted">كنت عميل عندنا؟ كن أول واحد يقيّم تجربته.</p></div>`;return;
+  }
+  const avg=(REVIEWS.reduce((s,r)=>s+r.stars,0)/REVIEWS.length);
+  $("#revList").innerHTML=`<div class="card" style="display:flex;gap:16px;align-items:center;margin-bottom:14px"><b style="font-family:var(--display);font-size:40px" class="num">${avg.toFixed(1)}</b><div><div class="stars" style="color:var(--signal)">${[1,2,3,4,5].map(i=>STAR(i<=Math.round(avg))).join("")}</div><small class="muted">${REVIEWS.length} تقييم</small></div></div>
+  <div class="rev-list">${REVIEWS.map(r=>`<article class="rev"><div class="stars" style="color:var(--signal)">${[1,2,3,4,5].map(i=>STAR(i<=r.stars)).join("")}</div><p>${esc(r.text)}</p><div class="who"><b style="color:var(--fg)">${esc(r.name)}</b><span>${esc(r.project||"")}${r.date?" · "+esc(r.date):""}</span></div></article>`).join("")}</div>`;
+}
+renderReviews();
+let stars=5;
+function renderStars(){$("#starPick").innerHTML=[1,2,3,4,5].map(i=>`<button type="button" role="radio" aria-checked="${i===stars}" aria-label="${i} نجوم" data-s="${i}" class="${i<=stars?'on':''}">${STAR(i<=stars)}</button>`).join("")}
+renderStars();
+$("#starPick").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b){stars=+b.dataset.s;renderStars()}});
+function req(fieldId,ok){$(fieldId).classList.toggle("bad",!ok);return ok}
+$("#revForm").addEventListener("submit",e=>{e.preventDefault();
+  const n=$("#r-name").value.trim(),t=$("#r-text").value.trim();
+  const ok=[req("#rf-name",n.length>=2),req("#rf-text",t.length>=10)].every(Boolean);
+  if(!ok)return;
+  const a=$("#revSend");a.href=wa(`⭐ تقييم جديد – Vylor Solution\nالتقييم: ${"★".repeat(stars)}${"☆".repeat(5-stars)} (${stars}/5)\nالاسم: ${n}\nالمشروع: ${$("#r-proj").value}\n\n${t}`);
+  a.hidden=false;a.focus();toast("التقييم جاهز – اضغط أرسل على واتساب");
+});
+
+/* ===== support ===== */
+const waPretty="+"+CONFIG.whatsapp.replace(/^(\d{3})(\d{2})(\d{3})(\d{4})$/,"$1 $2 $3 $4");
+$("#waText").textContent=waPretty;$("#hoursText").textContent=CONFIG.hours;
+$("#waDirect").href=wa("أهلاً Vylor Solution، عندي استفسار");
+$("#copyWa").addEventListener("click",()=>{navigator.clipboard?.writeText(waPretty).then(()=>toast("تم نسخ الرقم"),()=>{const r=document.createRange();r.selectNodeContents($("#waText"));getSelection().removeAllRanges();getSelection().addRange(r);toast("الرقم متحدد – انسخه")})});
+$("#supForm").addEventListener("submit",e=>{e.preventDefault();
+  const n=$("#s-name").value.trim(),p=$("#s-phone").value.trim(),m=$("#s-msg").value.trim();
+  const ok=[req("#sf-name",n.length>=2),req("#sf-phone",validPhone(p)),req("#sf-msg",m.length>=3)].every(Boolean);
+  if(!ok)return;
+  const a=$("#supSend");a.href=wa(`📩 رسالة خدمة العملاء – Vylor Solution\nالنوع: ${$("#s-type").value}\nالاسم: ${n}\nالجوال: ${p}\n\n${m}`);
+  a.hidden=false;a.focus();toast("الرسالة جاهزة – اضغط أرسل على واتساب");
+});
+
+/* ===== cart drawer & checkout ===== */
+const stepper=n=>`<div class="stepper" aria-hidden="true">${["البيانات","الدفع","التأكيد"].map((t,i)=>`<span class="${i<n?"on":""}"><i>${i<n-1?"✓":i+1}</i>${t}</span>`).join("")}</div>`;
+const bankBox=()=>{const b=CONFIG.bank||{};return b.iban?`<div class="card" style="text-align:start;width:100%"><b>بيانات التحويل البنكي</b><p class="muted" style="font-size:14px;margin-top:6px">${b.bankName?"البنك: "+esc(b.bankName)+"<br>":""}اسم الحساب: ${esc(b.holder)}<br>الآيبان: <span dir="ltr" class="mono" style="user-select:all">${esc(b.iban)}</span></p></div>`:`<p class="muted" style="font-size:14px">هنبعتلك بيانات الحساب البنكي على واتساب بعد ما نستلم الطلب.</p>`};
+const payUrl=(k,dep)=>k==="paypal"?(CONFIG.paypalMe?`https://paypal.me/${CONFIG.paypalMe}/${dep}SAR`:""):"";
+let step=0; const cust={name:"",phone:"",biz:"",notes:"",pay:"paypal"};
+function openCart(){step=0;renderCart();$("#drawer").classList.add("open");$("#overlay").classList.add("open");document.body.style.overflow="hidden";setTimeout(()=>$("#closeCart").focus(),50)}
+function closeCart(){$("#drawer").classList.remove("open");$("#overlay").classList.remove("open");document.body.style.overflow="";if(step===3)step=0}
+$("#cartBtn").onclick=openCart;$("#closeCart").onclick=closeCart;$("#overlay").onclick=closeCart;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#drawer").classList.contains("open"))closeCart()});
+const totals=()=>{const s=sub(),v=Math.round(s*CONFIG.vat);return `<div class="sum"><span>المجموع</span><span class="num">${sar(s)}</span></div><div class="sum"><span>ضريبة القيمة المضافة 15%</span><span class="num">${sar(v)}</span></div><div class="sum total"><span>الإجمالي</span><span class="num">${sar(s+v)}</span></div>`};
+function renderCart(){
+  const B=$("#dBody"),F=$("#dFoot");
+  $("#dTitle").textContent=["السلة","بيانات الطلب","الدفع","تم تجهيز الطلب"][step];
+  if(step===0){
+    if(!cart.length){B.innerHTML=`<div class="empty"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg><b>السلة فاضية</b><p>اختار باقة من صفحة الباقات.</p></div>`;
+      F.innerHTML=`<a href="#packages" class="btn btn-primary" onclick="closeCart()">تصفح الباقات</a>`;return}
+    B.innerHTML=cart.map(id=>{const i=ALL[id];return `<div class="ci"><div><b>${i.name}</b><br><small>${i.kind==="pkg"?"باقة · التسليم "+i.days:"إضافة"}${i.from?" · يبدأ من":""}${i.unit?" · أول شهر":""}</small></div><span class="p num">${sar(i.price)}</span><button class="rm" data-rm="${id}" aria-label="شيل ${i.name}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button></div>`}).join("")
+      +(cart.some(id=>ALL[id].kind==="pkg")?"":`<p class="muted" style="margin-top:14px;font-size:14px">ضيف باقة كمان؟ <a href="#packages" onclick="closeCart()" style="color:var(--accent-2)">شوف الباقات</a></p>`);
+    B.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>toggle(b.dataset.rm));
+    F.innerHTML=totals()+`<button class="btn btn-primary btn-block" onclick="goCheckout()">إتمام الطلب</button>`;
+  } else if(step===1){
+    B.innerHTML=`${stepper(1)}
+      <div class="field" id="cf-name"><label for="c-name">الاسم</label><input id="c-name" autocomplete="name" value="${esc(cust.name)}"><span class="err">اكتب اسمك</span></div>
+      <div class="field" id="cf-phone"><label for="c-phone">رقم الجوال</label><input id="c-phone" type="tel" inputmode="tel" dir="ltr" style="text-align:right" placeholder="05XXXXXXXX" autocomplete="tel" value="${esc(cust.phone)}"><span class="err">اكتب رقم جوال صحيح</span></div>
+      <div class="field"><label for="c-biz">اسم النشاط (اختياري)</label><input id="c-biz" value="${esc(cust.biz)}" placeholder="مثلاً: مطعم، متجر عطور..."></div>
+      <div class="field"><label for="c-notes">تفاصيل عن المشروع (اختياري)</label><textarea id="c-notes" rows="3">${esc(cust.notes)}</textarea></div>
+      <p class="muted" style="font-size:14px">الخطوة الجاية: اختيار طريقة الدفع. الدفع على دفعتين (50% عند البدء و50% قبل الإطلاق).</p>`;
+    ["name","phone","biz","notes"].forEach(k=>$("#c-"+k).oninput=e=>cust[k]=e.target.value);
+    F.innerHTML=totals()+`<div class="two"><button class="btn btn-line" onclick="step=0;renderCart()">رجوع</button><button class="btn btn-primary" onclick="placeOrder()">التالي: الدفع</button></div>`;
+  } else if(step===2){
+    const t=sub()+Math.round(sub()*CONFIG.vat),dep=Math.round(t/2);
+    B.innerHTML=stepper(2)+`<div class="paysum"><div><small>إجمالي الطلب (شامل الضريبة)</small><b class="num">${sar(t)}</b></div><div><small>تدفع الآن (50%)</small><b class="num">${sar(dep)}</b></div></div>
+      <h3 class="ph">اختار طريقة الدفع</h3>
+      <button type="button" class="paybtn paypal" data-pay="paypal"><b style="font-style:italic">PayPal</b> الدفع بـ</button>
+      <button type="button" class="paybtn card" data-pay="bank" style="margin-bottom:10px">الدفع بتحويل بنكي</button>
+      <p class="muted" style="font-size:13px;margin-top:16px">الدفع بيتم عبر PayPal أو تحويل بنكي. مش بنطلب ولا بنخزّن بيانات بطاقتك في الموقع.</p>`;
+    B.querySelectorAll("[data-pay]").forEach(b=>b.onclick=()=>{cust.pay=b.dataset.pay;saveOrder(t);const u=payUrl(cust.pay,dep);if(u)window.open(u,"_blank","noopener");step=3;renderCart()});
+    F.innerHTML=`<button class="btn btn-line btn-block" onclick="step=1;renderCart()">رجوع</button>`;
+  } else {
+    const s=sub(),v=Math.round(s*CONFIG.vat);
+    const msg=[`🛒 طلب جديد – Vylor Solution`,`رقم الطلب: ${orderNo}`,``,...cart.map(id=>`• ${ALL[id].name} – ${sar(ALL[id].price)}${ALL[id].from?" (يبدأ من)":""}`),``,`المجموع: ${sar(s)}`,`الضريبة: ${sar(v)}`,`الإجمالي: ${sar(s+v)}`,``,`👤 ${cust.name}`,`📞 ${cust.phone}`,cust.biz&&`🏷️ ${cust.biz}`,cust.notes&&`📝 ${cust.notes}`,`💳 طريقة الدفع: ${PAY[cust.pay].name}`].filter(x=>x!==""&&x!==false&&x!==undefined).join("\n");
+    B.innerHTML=stepper(3)+`<div class="done"><span class="ok"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><h3 style="font-size:24px">طلبك جاهز يا ${esc(cust.name)}</h3><span class="chip mono" dir="ltr">#${orderNo}</span><p class="muted">اضغط الزر تحت عشان تبعت الطلب لفريقنا على واتساب، وهنتواصل معاك لتأكيد التفاصيل والدفع.</p><p>طريقة الدفع المختارة: <b>${PAY[cust.pay].name}</b></p>${cust.pay==="bank"?bankBox():""}</div>`;
+    const dep=Math.round((s+v)/2),pu=payUrl(cust.pay,dep);const plink=pu?`<a class="btn btn-line btn-block" href="${pu}" target="_blank" rel="noopener">ادفع الدفعة الأولى (${sar(dep)}) بـ ${PAY[cust.pay].name}</a>`:"";
+    F.innerHTML=plink+`<a class="btn btn-primary btn-block" id="sendOrder" href="${wa(msg)}" target="_blank" rel="noopener">أرسل الطلب على واتساب</a><button class="btn btn-line btn-block" onclick="closeCart()">رجوع للموقع</button>`;
+    $("#sendOrder").addEventListener("click",()=>{cart=[];save();sync()});
+  }
+  B.scrollTop=0;
+}
+let orderNo="";
+function placeOrder(){
+  const ok=[req("#cf-name",cust.name.trim().length>=2),req("#cf-phone",validPhone(cust.phone))].every(Boolean);
+  if(!ok)return;
+  orderNo="VY"+Date.now().toString().slice(-6);step=2;renderCart();
+}
+
+/* ===== الحسابات (محفوظة على جهاز العميل فقط – انظر الملاحظة) ===== */
+const MEM={};
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return MEM[k]===undefined?null:MEM[k]}},set(k,v){MEM[k]=v;try{localStorage.setItem(k,v)}catch(e){}},del(k){delete MEM[k];try{localStorage.removeItem(k)}catch(e){}}};
+const SBON=!!(CONFIG.supabase&&CONFIG.supabase.url&&CONFIG.supabase.key);let SB=null;const CACHE={users:{},orders:{}};
+const getUsers=()=>{if(SBON)return CACHE.users;try{return JSON.parse(LS.get("vy_users")||"{}")}catch(e){return{}}};
+const getOrders=()=>{if(SBON)return CACHE.orders;try{return JSON.parse(LS.get("vy_orders")||"{}")}catch(e){return{}}};
+let me=SBON?null:LS.get("vy_user");if(me&&!getUsers()[me])me=null;
+const sha=async t=>{try{return[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,"0")).join("")}catch(e){return btoa(unescape(encodeURIComponent(t)))}};
+let authMode="signup",afterAuth=null;
+function updAcc(){$("#accBtn").classList.toggle("acc-on",!!me);$("#accBtn").setAttribute("aria-label",me?"حسابي – "+(getUsers()[me]||{name:me}).name:"تسجيل الدخول")}
+function setMode(m){authMode=m;const R=m==="reset",V=m==="verify";
+  $$("#authTabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.m===m));$("#authTabs").style.display=R||V?"none":"";
+  $$(".su").forEach(e=>e.style.display=m==="signup"?"":"none");$$(".em").forEach(e=>e.style.display=R||V?"none":"");
+  $$(".pw").forEach(e=>e.style.display=V?"none":"");$$(".ot").forEach(e=>e.style.display=V?"":"none");
+  $("#a-resend").style.display=V?"":"none";$("#a-forgot").style.display=SBON&&m==="signin"?"":"none";
+  $("#authT").textContent=V?"تأكيد الإيميل":R?"كلمة مرور جديدة":m==="signup"?"إنشاء حساب جديد":"تسجيل الدخول";
+  $("#a-go").textContent=V?"تأكيد":R?"تحديث كلمة المرور":m==="signup"?"إنشاء الحساب":"دخول";
+  $("#a-pass").autocomplete=m==="signin"?"current-password":"new-password";$("#a-err").textContent=""}
+function openAuth(m,cb){afterAuth=cb||null;setMode(m||"signin");$("#auth").hidden=false;setTimeout(()=>$("#a-email").focus(),50)}
+function closeAuth(skip){$("#auth").hidden=true;afterAuth=null;if(skip){try{sessionStorage.setItem("vy_skip","1")}catch(e){}}}
+$("#authTabs").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(b)setMode(b.dataset.m)});
+$("#authSkip").onclick=()=>closeAuth(true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#auth").hidden)closeAuth(true)});
+$("#authForm").addEventListener("submit",async e=>{e.preventDefault();
+  const em=$("#a-email").value.trim().toLowerCase(),pw=$("#a-pass").value,err=(m,ok)=>{const x=$("#a-err");x.textContent=m;x.style.color=ok?"var(--ok)":"var(--bad)"};
+  if(authMode==="verify"&&SBON)return sbVerify(err);
+  if(authMode==="reset"&&SBON)return sbReset(pw,err);
+  if(!/^\S+@\S+\.\S+$/.test(em))return err("اكتب إيميل صحيح");
+  if(pw.length<6)return err("كلمة المرور 6 حروف على الأقل");
+  if(SBON)return sbAuth(em,pw,err);
+  const U=getUsers();
+  if(authMode==="signup"){const n=$("#a-name").value.trim(),p=$("#a-phone").value.trim();
+    if(n.length<2)return err("اكتب اسمك");if(!validPhone(p))return err("اكتب رقم جوال صحيح (مع كود الدولة لو من خارج السعودية)");
+    if(U[em])return err("الإيميل ده مسجّل قبل كده. جرّب تسجيل الدخول");
+    const salt=Math.random().toString(36).slice(2);U[em]={name:n,phone:p,salt,hash:await sha(salt+pw)};
+    LS.set("vy_users",JSON.stringify(U));
+  }else{const u=U[em];if(!u||u.hash!==await sha(u.salt+pw))return err("الإيميل أو كلمة المرور غير صحيحة")}
+  me=em;LS.set("vy_user",em);
+  const cb=afterAuth;closeAuth();$("#authForm").reset();updAcc();toast("أهلاً "+U[em].name);
+  if(cb)cb();else if(location.hash==="#account")renderAccount();else location.hash="#account"});
+function goCheckout(){
+  if(!me){closeCart();openAuth("signin",()=>{openCart();goCheckout()});return}
+  const u=getUsers()[me];if(u){cust.name=cust.name||u.name;cust.phone=cust.phone||u.phone}
+  step=1;renderCart()}
+function saveOrder(t){if(!me)return;
+  if(SBON){if(!SB)return;SB.from("orders").insert({order_no:orderNo,email:me,items:cart.map(id=>({n:ALL[id].name,p:ALL[id].price})),total:t,pay:cust.pay,status:"جديد"}).then(r=>{if(r.error&&r.error.code!=="23505")toast("تعذّر حفظ الطلب، تواصل معنا على واتساب");else sbLoad()});return}const o=getOrders(),l=o[me]=o[me]||[];if(l.some(x=>x.no===orderNo))return;
+  l.unshift({no:orderNo,date:Date.now(),items:cart.map(id=>({n:ALL[id].name,p:ALL[id].price})),total:t,pay:cust.pay,status:"جديد"});
+  LS.set("vy_orders",JSON.stringify(o))}
+function renderAccount(){const B=$("#accBody");
+  if(!me){B.innerHTML=`<div class="rev-empty"><b>سجّل دخولك عشان تشوف طلباتك</b><p class="muted">لو معندكش حساب، إنشاؤه بياخد نص دقيقة.</p><button class="btn btn-primary" id="accIn">تسجيل الدخول / حساب جديد</button></div>`;$("#accIn").onclick=()=>openAuth("signin");return}
+  const u=getUsers()[me]||{name:me,phone:""},L=getOrders()[me]||[];
+  B.innerHTML=`<div class="acc-grid"><div class="card"><h3>${esc(u.name)}</h3><p class="muted" dir="ltr" style="text-align:right">${esc(me)}</p><p class="muted" dir="ltr" style="text-align:right">${esc(u.phone)}</p>${isAdmin()?`<a href="#admin" class="btn btn-primary btn-block" style="margin-top:18px">لوحة الأدمن</a>`:""}<button class="btn btn-line btn-block" id="accOut" style="margin-top:18px">تسجيل الخروج</button></div>
+  <div><h2 style="font-size:24px;margin-bottom:16px">طلباتي (${L.length})</h2>${L.length?L.map(o=>`<article class="ord"><div class="row"><b class="mono" dir="ltr">#${esc(o.no)}</b><span class="chip">${esc(o.status||"جديد")}</span></div><small class="muted">${new Date(o.date).toLocaleDateString("ar-SA-u-nu-latn")} · الدفع: ${(PAY[o.pay]||{name:o.pay}).name}</small><ul>${o.items.map(i=>`<li><span>${esc(i.n)}</span><span class="num">${sar(i.p)}</span></li>`).join("")}</ul><div class="sum total"><span>الإجمالي شامل الضريبة</span><span class="num">${sar(o.total)}</span></div></article>`).join(""):`<div class="rev-empty"><b>لسه معندكش طلبات</b><a href="#packages" class="btn btn-primary">شوف الباقات</a></div>`}</div></div>`;
+  $("#accOut").onclick=()=>{cart=[];save();sync();step=0;cust.name=cust.phone=cust.biz=cust.notes="";if(SBON&&SB)SB.auth.signOut();me=null;LS.del("vy_user");updAcc();renderAccount();toast("تم تسجيل الخروج")}}
+
+/* ===== Supabase: حسابات حقيقية + ملفات المستخدمين + الطلبات ===== */
+function rerender(){if($("#v-account").classList.contains("on"))renderAccount();if($("#v-admin").classList.contains("on"))renderAdmin()}
+const siteUrl=()=>location.href.split("#")[0].split("?")[0];
+let sbUid=null,pendingEm="";
+async function sbInit(){
+  const {createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm");
+  SB=createClient(CONFIG.supabase.url.replace(/\/(rest|auth)\/v1\/?$/,"").replace(/\/+$/,""),CONFIG.supabase.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  const h=location.hash;
+  SB.auth.onAuthStateChange((ev,ses)=>{sbSession(ses);if(ev==="PASSWORD_RECOVERY")openAuth("reset")});
+  if(/access_token|error_code/.test(h))setTimeout(()=>{
+    if(/access_token|error_code/.test(location.hash))history.replaceState(null,"",location.pathname+location.search);
+    if(/error_code/.test(h))toast("الرابط انتهت صلاحيته، جرّب تاني");
+    else if(!/type=recovery/.test(h)){toast("تم تفعيل الإيميل");location.hash="#account"}},700)}
+function sbSession(ses){const u=ses&&ses.user;
+  if(!u){sbUid=null;me=null;CACHE.users={};CACHE.orders={};updAcc();rerender();return}
+  if(sbUid===u.id)return;
+  sbUid=u.id;me=u.email.toLowerCase();const m=u.user_metadata||{};CACHE.users[me]={name:m.name||me,phone:m.phone||"",role:"customer"};updAcc();
+  setTimeout(sbLoad,0)}
+async function sbLoad(){if(!SB||!me)return;
+  const [p,o]=await Promise.all([SB.from("profiles").select("*"),SB.from("orders").select("*").order("created_at",{ascending:false})]);
+  const why=e=>(e.message||e.code||"").slice(0,90);
+  if(p.error){console.error(p.error);toast("تعذّر تحميل الحساب: "+why(p.error))}
+  if(o.error){console.error(o.error);toast("تعذّر تحميل الطلبات: "+why(o.error))}
+  const U={},O={};(p.data||[]).forEach(x=>U[String(x.email).toLowerCase()]=x);
+  (o.data||[]).forEach(r=>{const k=String(r.email).toLowerCase();(O[k]=O[k]||[]).push({no:r.order_no,date:Date.parse(r.created_at),items:r.items,total:Number(r.total),pay:r.pay,status:r.status})});
+  CACHE.users=U[me]?U:{...CACHE.users,...U};CACHE.orders=O;updAcc();rerender()}
+function sbMsg(e){const m=(e&&e.message||"")+" "+(e&&e.code||"");
+  return /Invalid login/i.test(m)?"الإيميل أو كلمة المرور غير صحيحة":/not confirmed/i.test(m)?"الإيميل لسه متفعّلش. افتح رابط التفعيل اللي بعتناه لك وبعدها جرّب تاني.":/already registered/i.test(m)?"الإيميل ده مسجّل قبل كده. جرّب تسجيل الدخول":/rate limit|too many/i.test(m)?"محاولات كتير، جرّب بعد شوية":/password/i.test(m)?"كلمة المرور ضعيفة، اختار كلمة أقوى":"حصل خطأ، جرّب تاني"}
+function sbDone(user){sbSession({user});const cb=afterAuth;closeAuth();$("#authForm").reset();toast("أهلاً "+((user.user_metadata||{}).name||""));
+  if(cb)cb();else if(location.hash==="#account")renderAccount();else location.hash="#account"}
+async function sbAuth(em,pw,err){
+  if(!SB)return err("جاري الاتصال بالخدمة… جرّب كمان لحظة");
+  const btn=$("#a-go");btn.disabled=true;
+  try{
+    if(authMode==="signup"){const n=$("#a-name").value.trim(),p=$("#a-phone").value.trim();
+      if(n.length<2)return err("اكتب اسمك");if(!validPhone(p))return err("اكتب رقم جوال صحيح (مع كود الدولة لو من خارج السعودية)");
+      const {data,error}=await SB.auth.signUp({email:em,password:pw,options:{data:{name:n,phone:p},emailRedirectTo:siteUrl()}});
+      if(error)return err(sbMsg(error));
+      if(data.session)return sbDone(data.user);
+      if(data.user&&data.user.identities&&data.user.identities.length===0)return err("الإيميل ده مسجّل قبل كده. جرّب تسجيل الدخول");
+      if(CONFIG.emailCode){pendingEm=em;setMode("verify");err("بعتنا كود تأكيد على "+em+". اكتبه هنا.",true)}else{setMode("signin");err("تم إنشاء الحساب. بعتنا رابط تفعيل على "+em+". افتحه وبعدها سجّل دخولك.",true)}return}
+    const {data,error}=await SB.auth.signInWithPassword({email:em,password:pw});
+    if(error){if(/not confirmed/i.test(error.message||"")){try{await SB.auth.resend({type:"signup",email:em,options:{emailRedirectTo:siteUrl()}})}catch(x){}if(CONFIG.emailCode){pendingEm=em;setMode("verify");return err("الإيميل لسه متفعّلش. بعتنا كود جديد على "+em+".",true)}return err("الإيميل لسه متفعّلش. بعتنا رابط تفعيل جديد على "+em+"، افتحه وبعدها جرّب تاني.")}return err(sbMsg(error))}
+    sbDone(data.user)
+  }catch(x){err("حصل خطأ، جرّب تاني")}finally{btn.disabled=false}}
+async function sbVerify(err){const code=$("#a-code").value.replace(/\s/g,"");
+  if(!/^\d{6,10}$/.test(code))return err("اكتب الكود اللي وصلك على الإيميل");
+  const btn=$("#a-go");btn.disabled=true;
+  try{const {data,error}=await SB.auth.verifyOtp({email:pendingEm,token:code,type:"signup"});
+    if(error)return err(/expired|invalid/i.test(error.message||"")?"الكود غلط أو انتهت صلاحيته. اطلب كود جديد.":sbMsg(error));
+    sbDone(data.user)}catch(x){err("حصل خطأ، جرّب تاني")}finally{btn.disabled=false}}
+$("#a-resend").onclick=async()=>{const e=$("#a-err");if(!SB||!pendingEm)return;
+  const {error}=await SB.auth.resend({type:"signup",email:pendingEm});
+  e.style.color=error?"var(--bad)":"var(--ok)";e.textContent=error?sbMsg(error):"بعتنا كود جديد على "+pendingEm};
+async function sbReset(pw,err){if(pw.length<6)return err("كلمة المرور 6 حروف على الأقل");
+  const {error}=await SB.auth.updateUser({password:pw});if(error)return err(sbMsg(error));
+  closeAuth();$("#authForm").reset();toast("تم تحديث كلمة المرور");location.hash="#account"}
+$("#a-forgot").onclick=async()=>{const em=$("#a-email").value.trim().toLowerCase(),e=$("#a-err");
+  if(!/^\S+@\S+\.\S+$/.test(em)){e.style.color="var(--bad)";e.textContent="اكتب إيميلك الأول";return}
+  if(!SB){e.textContent="جاري الاتصال بالخدمة…";return}
+  const {error}=await SB.auth.resetPasswordForEmail(em,{redirectTo:siteUrl()});
+  e.style.color=error?"var(--bad)":"var(--ok)";e.textContent=error?sbMsg(error):"لو الإيميل ده مسجّل عندنا، بعتنا لك رابط لإعادة تعيين كلمة المرور."};
+
+/* ===== لوحة الأدمن ===== */
+const isAdmin=()=>!!me&&(SBON?(getUsers()[me]||{}).role==="admin":(CONFIG.adminEmails||[]).some(x=>String(x).toLowerCase()===me));
+const STATUS=["جديد","قيد المراجعة","تم الدفع","قيد التنفيذ","مكتمل","ملغي"];
+let aFilter="الكل",aQ="";
+const intl=p=>{p=String(p).replace(/[\s-]/g,"");return /^05\d{8}$/.test(p)?"966"+p.slice(1):p.replace(/\D/g,"")};
+function allOrders(){const O=getOrders(),U=getUsers(),r=[];for(const em in O)O[em].forEach(o=>r.push({...o,em,u:U[em]||{name:em,phone:""}}));return r.sort((a,b)=>b.date-a.date)}
+function renderAdmin(){const B=$("#adminBody");
+  if(!isAdmin()){B.innerHTML=`<div class="rev-empty"><b>الصفحة دي للأدمن فقط</b><p class="muted">سجّل الدخول بحساب الأدمن.</p><button class="btn btn-primary" id="admIn">تسجيل الدخول</button></div>`;$("#admIn").onclick=()=>openAuth("signin",()=>renderAdmin());return}
+  const A=allOrders(),U=getUsers(),live=A.filter(o=>o.status!=="ملغي");
+  B.innerHTML=`${SBON?"":`<p class="vat-note" style="margin:0 0 18px">البيانات هنا من المتصفح ده فقط، ومش بتظهر طلبات العملاء من أجهزتهم. طلباتك الحقيقية بتوصلك على واتساب.</p>`}
+  <div class="adm-stats"><div><b class="num">${A.length}</b><span>كل الطلبات</span></div><div><b class="num">${A.filter(o=>(o.status||"جديد")==="جديد").length}</b><span>طلبات جديدة</span></div><div><b class="num">${sar(live.reduce((s,o)=>s+o.total,0))}</b><span>إجمالي القيمة</span></div><div><b class="num">${Object.keys(U).length}</b><span>عملاء</span></div></div>
+  <div class="adm-bar"><div class="filters" style="margin:0">${["الكل",...STATUS].map(c=>`<button type="button" data-f="${c}" aria-pressed="${c===aFilter}">${c}</button>`).join("")}</div><button class="btn btn-line" data-csv type="button">تصدير CSV</button></div>
+  <div class="field" style="margin:14px 0"><input id="aSearch" placeholder="ابحث برقم الطلب أو الاسم أو الجوال أو الإيميل" value="${esc(aQ)}" aria-label="بحث"></div>
+  <div id="aList"></div>
+  <h2 style="font-size:24px;margin:34px 0 14px">العملاء (${Object.keys(U).length})</h2>
+  ${Object.entries(U).map(([em,u])=>`<div class="cust-row"><div><b>${esc(u.name)}</b><br><small class="muted" dir="ltr">${esc(em)} · ${esc(u.phone)}</small></div><span class="chip">${(getOrders()[em]||[]).length} طلب</span>${SBON?"":`<button class="btn btn-line" data-delu="${esc(em)}" type="button">حذف</button>`}</div>`).join("")||'<p class="muted">لسه مفيش عملاء.</p>'}`;
+  adminList()}
+function adminList(){
+  const L=allOrders().filter(o=>(aFilter==="الكل"||(o.status||"جديد")===aFilter)&&(!aQ||(o.no+o.u.name+o.u.phone+o.em).toLowerCase().includes(aQ)));
+  $("#aList").innerHTML=L.length?L.map(o=>`<article class="ord"><div class="row"><b class="mono" dir="ltr">#${esc(o.no)}</b><select data-st="${esc(o.em)}|${esc(o.no)}" aria-label="حالة الطلب">${STATUS.map(x=>`<option${x===(o.status||"جديد")?" selected":""}>${x}</option>`).join("")}</select></div>
+  <small class="muted">${esc(o.u.name)} · <span dir="ltr">${esc(o.u.phone)}</span> · <span dir="ltr">${esc(o.em)}</span></small>
+  <small class="muted">${new Date(o.date).toLocaleDateString("ar-SA-u-nu-latn")} · الدفع: ${PAY[o.pay]?PAY[o.pay].name:esc(o.pay)}</small>
+  <ul>${o.items.map(i=>`<li><span>${esc(i.n)}</span><span class="num">${sar(i.p)}</span></li>`).join("")}</ul>
+  <div class="sum total"><span>الإجمالي شامل الضريبة</span><span class="num">${sar(o.total)}</span></div>
+  <div class="two"><a class="btn btn-line" target="_blank" rel="noopener" href="https://wa.me/${intl(o.u.phone)}?text=${encodeURIComponent("أهلاً "+o.u.name+"، بخصوص طلبك #"+o.no+" من Vylor Solution")}">واتساب العميل</a><button class="btn btn-line" data-del="${esc(o.em)}|${esc(o.no)}" type="button">حذف الطلب</button></div></article>`).join(""):`<div class="rev-empty"><b>مفيش طلبات بالشكل ده</b></div>`}
+function exportCSV(){const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  const rows=[["رقم الطلب","التاريخ","الاسم","الإيميل","الجوال","المنتجات","الإجمالي","الدفع","الحالة"],...allOrders().map(o=>[o.no,new Date(o.date).toISOString().slice(0,10),o.u.name,o.em,o.u.phone,o.items.map(i=>i.n).join(" + "),o.total,PAY[o.pay]?PAY[o.pay].name:o.pay,o.status||"جديد"])];
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+rows.map(r=>r.map(q).join(",")).join("\n")],{type:"text/csv;charset=utf-8"}));a.download="vylor-orders.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$("#adminBody").addEventListener("change",e=>{const x=e.target.closest("[data-st]");if(!x||!isAdmin())return;
+  const [em,no]=x.dataset.st.split("|"),O=getOrders(),o=(O[em]||[]).find(y=>y.no===no);
+  if(o){if(SBON){SB.from("orders").update({status:x.value}).eq("order_no",no).then(r=>{if(r.error)toast("تعذّر التحديث");else{toast("تم تحديث الحالة");sbLoad()}});return}o.status=x.value;LS.set("vy_orders",JSON.stringify(O));renderAdmin();toast("تم تحديث الحالة")}});
+$("#adminBody").addEventListener("input",e=>{if(e.target.id==="aSearch"){aQ=e.target.value.trim().toLowerCase();adminList()}});
+$("#adminBody").addEventListener("click",e=>{if(!isAdmin())return;const t=e.target.closest("[data-f],[data-del],[data-delu],[data-csv]");if(!t)return;
+  if(t.dataset.f){aFilter=t.dataset.f;renderAdmin()}
+  else if(t.hasAttribute("data-csv"))exportCSV();
+  else if(t.dataset.del){if(!confirm("حذف الطلب نهائياً؟"))return;const [em,no]=t.dataset.del.split("|"),O=getOrders();if(SBON){SB.from("orders").delete().eq("order_no",no).then(r=>{if(r.error)toast("تعذّر الحذف");else sbLoad()});return}O[em]=(O[em]||[]).filter(y=>y.no!==no);LS.set("vy_orders",JSON.stringify(O));renderAdmin()}
+  else if(t.dataset.delu){if(!confirm("حذف العميل وكل طلباته؟"))return;const em=t.dataset.delu,U=getUsers(),O=getOrders();delete U[em];delete O[em];LS.set("vy_users",JSON.stringify(U));LS.set("vy_orders",JSON.stringify(O));renderAdmin()}});
+
+/* ===== router / nav / theme ===== */
+const VIEWS=["home","packages","work","reviews","about","support","account","admin"];
+function route(){
+  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"home";
+  $$(".view").forEach(el=>el.classList.toggle("on",el.id==="v-"+v));
+  $$(".links a,.mnav a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  $("#mnav").classList.remove("open");$("#burger").setAttribute("aria-expanded","false");
+  if(v==="account")renderAccount();if(v==="admin")renderAdmin();if((v==="account"||v==="admin")&&SBON&&SB&&me)sbLoad();window.scrollTo(0,0);
+}
+addEventListener("hashchange",route);
+$("#burger").onclick=()=>{const o=$("#mnav").classList.toggle("open");$("#burger").setAttribute("aria-expanded",o)};
+$("#themeBtn").onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==="dark":!matchMedia("(prefers-color-scheme: light)").matches;r.dataset.theme=dark?"light":"dark";try{localStorage.setItem("vy_theme",r.dataset.theme)}catch(e){}};
+try{const t=localStorage.getItem("vy_theme");if(t)document.documentElement.dataset.theme=t}catch(e){}
+document.documentElement.lang="ar";document.documentElement.dir="rtl";
+$("#yr").textContent=new Date().getFullYear();
+
+/* typing url */
+(function(){const words=["yourbrand.sa","burger-house.sa","oud-store.com","clinic-booking.sa"];let w=0;const el=$("#typed");
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  setInterval(()=>{w=(w+1)%words.length;let i=0;const s=words[w];el.textContent="";const t=setInterval(()=>{el.textContent=s.slice(0,++i);if(i>=s.length)clearInterval(t)},70)},3200)})();
+
+sync();route();updAcc();
+if(!me){let sk=false;try{sk=!!sessionStorage.getItem("vy_skip")}catch(e){}if(!sk)setTimeout(()=>{if(!me)openAuth("signup")},SBON?1800:700)}
+if(SBON)sbInit().catch(e=>{console.error(e);toast("تعذّر الاتصال بخدمة الحسابات: "+String(e&&e.message||e).slice(0,80))});
+</script>
+</body></html>
